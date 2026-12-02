@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Glacier Tachometer, a 2D alpine machinery action-puzzle game. Control flywheel RPM and protect an energy token from dangerous wind gusts.">
+    <meta name="theme-color" content="#061321">
     <title>G1637 - Glacier Tachometer</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -19,8 +21,8 @@
                 Control the machines. Survive the glacier.
             </p>
 
-            <button onclick="showLevels()">PLAY GAME</button>
-            <button class="secondary" onclick="showInstructions()">HOW TO PLAY</button>
+            <button type="button" onclick="showLevels()">PLAY GAME</button>
+            <button type="button" class="secondary" onclick="showInstructions()">HOW TO PLAY</button>
 
             <p class="footer">G1637 • ACTION PUZZLE • VERSION 1.0</p>
         </div>
@@ -62,7 +64,7 @@
             <button onclick="showMenu()">EXIT</button>
         </header>
 
-        <canvas id="gameCanvas" width="1000" height="600"></canvas>
+        <canvas id="gameCanvas" width="1000" height="600" role="img" aria-label="Glacier Tachometer game. Use the keyboard controls described in How to Play to operate the flywheels and protect the energy token.">Your browser does not support the HTML canvas element.</canvas>
 
     </div>
 
