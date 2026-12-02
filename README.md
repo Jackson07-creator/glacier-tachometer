@@ -54,6 +54,32 @@ For the best experience, use a desktop browser with keyboard input and enable au
 - `style.css` — page layout and visual styling
 - `game.js` — game state, controls, animation, drawing, sound, and mission logic
 
+## Manual testing checklist
+
+Use this checklist when checking a new build in a desktop browser:
+
+- [ ] Open `index.html` and confirm the main menu appears.
+- [ ] Open **How to Play**, review the instructions, and return to the menu.
+- [ ] Open the level selector and start Level 01.
+- [ ] Use **A** and **D** to change the first flywheel speed.
+- [ ] Toggle the governor with **Space** and confirm the gauge responds.
+- [ ] Restart the mission with **R** and confirm the timer and machine state reset.
+- [ ] Return to the level selector and start Level 02.
+- [ ] Use the arrow keys to control the second lane and **G** to toggle its governor.
+- [ ] During a wind gust, hold **Space** to activate the shield.
+- [ ] Toggle sound with **M** and confirm the game remains playable when sound is off.
+- [ ] Resize the browser window and check that the interface remains usable.
+
+This is a manual checklist, not an automated test suite. Record the browser and any issue you observe when reporting a bug.
+
+## Troubleshooting
+
+- **The game does not respond to keys:** Click inside the game page once, then try the controls again. Check that another browser tab or application is not capturing keyboard input.
+- **No sound is heard:** Check the browser tab's mute setting and system volume. Some browsers start audio only after a user interaction.
+- **The page looks unfinished or unstyled:** Make sure `style.css` is in the same project folder as `index.html`, and refresh the page.
+- **The game script does not load:** Make sure `game.js` is in the same folder and that the filename's capitalization matches the script reference in `index.html`.
+- **A change does not appear:** Save the edited file and perform a hard refresh in the browser.
+
 ## Technology
 
 - HTML5
