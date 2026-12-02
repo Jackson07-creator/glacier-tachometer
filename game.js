@@ -318,6 +318,7 @@ document.addEventListener("keydown", (e) => {
 
     if (
         e.code === "KeyR" &&
+        !e.repeat &&
         !gameScreen.classList.contains("hidden")
     ) {
         startGame(currentLevel);
