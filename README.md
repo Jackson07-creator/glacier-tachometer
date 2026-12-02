@@ -1,67 +1,72 @@
 # Glacier Tachometer — G1637
 
-A browser-based 2D action-puzzle game about operating machinery in a dangerous alpine environment. Players regulate flywheel speed, keep the machines below their redline, and protect an energy token from sudden wind gusts.
+Glacier Tachometer is a browser-based 2D action-puzzle game built with HTML, CSS, JavaScript, and the HTML5 Canvas API. Players manage the speed of mechanical flywheels in a frozen alpine facility and protect an energy token during a dangerous wind event.
 
-## Missions
+## Game overview
+
+The project contains two missions:
 
 ### Level 01 — Training Chamber
-- Control two coupled flywheels.
-- Use the governor to help stabilize the machine speed.
-- Keep both RPM readings below the 110 RPM redline until the timer ends.
-- Use the A and D keys to adjust the primary machine.
+- Control a pair of coupled flywheels.
+- Use the governor to help stabilize machine speed.
+- Keep both RPM readings below the redline.
+- Survive the 30-second mission timer.
 
 ### Level 02 — Glacier Bridge
-- Control two independent machine lanes.
-- Protect the energy token while wind gusts push it toward the crevasse.
-- Keep both machines below the redline and survive the mission timer.
-- Use the shield during gusts and the automatic governor to manage speed.
+- Manage two independent flywheel lanes.
+- Watch for periodic wind gusts.
+- Hold the shield control to protect the moving energy token during a gust.
+- Keep both machines below redline and survive for 45 seconds.
 
 ## Controls
 
 | Input | Action |
 |---|---|
-| A / D | Decrease / increase lane 1 RPM |
-| Left / Right Arrow | Decrease / increase lane 2 RPM (Level 2) |
-| Space | Toggle governor (Level 1); hold to shield token (Level 2) |
-| G | Toggle automatic governor (Level 2) |
-| R | Restart the current level |
-| M | Toggle sound |
+| A / D | Decrease / increase the Level 1 or Lane 1 RPM |
+| Left / Right Arrow | Decrease / increase Lane 2 RPM in Level 2 |
+| Space | Toggle the Level 1 governor; hold to shield the token in Level 2 |
+| G | Toggle the Level 2 automatic governor |
+| R | Restart the current mission |
+| M | Toggle sound on or off |
 
-## Gameplay tips
+## RPM guidance
 
-1. Watch the gauges rather than relying only on the machine animations.
-2. The green gauge range is safer; yellow indicates a warning and red is the redline.
-3. In Level 2, prepare to hold Space when a wind gust begins.
-4. Use short, deliberate steering adjustments to avoid letting RPM climb too high.
-5. If a mission fails, restart and try a steadier control rhythm.
+- **Safe:** below 85 RPM
+- **Warning:** 85–109 RPM
+- **Redline:** 110 RPM or higher; reaching the redline fails the mission
 
-## Run locally
+Use the on-screen gauges and warning banner to monitor machine speed. The governor helps move the flywheels toward a stable operating speed, but players should continue watching both readings.
 
-No build tools or package installation are required.
+## How to run
 
-1. Download or clone this repository.
-2. Keep `index.html`, `style.css`, and `game.js` in the same folder.
+No package manager, build step, or server is required.
+
+1. Clone or download this repository.
+2. Open the project folder.
 3. Open `index.html` in a modern desktop browser.
-4. Allow audio after interacting with the game if your browser requests permission.
+4. Select **Play Game**, choose a level, and follow the on-screen guide.
+
+For the best experience, use a desktop browser with keyboard input and enable audio if desired.
+
+## Project files
+
+- `index.html` — menu screens, instructions, canvas, and script loading
+- `style.css` — page layout and visual styling
+- `game.js` — game state, controls, animation, drawing, sound, and mission logic
 
 ## Technology
 
-- HTML5 for the page structure
-- CSS3 for the interface
-- JavaScript for game state, input, animation, and sound
-- HTML Canvas 2D API for rendering
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- HTML5 Canvas
+- Web Audio API
 
-## Project details
+## Notes
 
-- **Project code:** G1637
-- **Title:** Glacier Tachometer
-- **Genre:** Action puzzle
-- **Version label in game:** 1.0
-
-## Known gameplay notes
-
-The game uses a fixed 1000 × 600 logical canvas and scales it to the available page area. Keyboard controls are intended for desktop play. Browser audio may remain silent until the first user interaction, depending on browser autoplay rules.
+This is a client-side learning project. Game progress is held in memory during the current browser session; no account or backend service is required.
 
 ---
 
-Made as a standalone browser game.
+**Project code:** G1637  
+**Project name:** Glacier Tachometer
