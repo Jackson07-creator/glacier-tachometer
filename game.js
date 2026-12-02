@@ -78,12 +78,18 @@ function initAudio() {
 
     if (!AudioContextClass) return;
 
-    if (!audioContext) {
-        audioContext = new AudioContextClass();
-    }
+    try {
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
 
-    if (audioContext.state === "suspended") {
-        audioContext.resume();
+        if (audioContext.state === "suspended") {
+            // Audio may be blocked by browser policy; the game should still run.
+            audioContext.resume().catch(() => {});
+        }
+    } catch (error) {
+        // Keep sound optional when the browser cannot initialize audio.
+        audioContext = null;
     }
 }
 
