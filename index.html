@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G1637 - Glacier Tachometer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="menu" class="screen">
+        <div class="menu-content">
+            <p class="subtitle">ALPINE MECHANICAL OPERATIONS</p>
+
+            <h1>GLACIER<br><span>TACHOMETER</span></h1>
+
+            <p class="description">
+                Control the machines. Survive the glacier.
+            </p>
+
+            <button onclick="showLevels()">PLAY GAME</button>
+            <button class="secondary" onclick="showInstructions()">HOW TO PLAY</button>
+
+            <p class="footer">G1637 • ACTION PUZZLE • VERSION 1.0</p>
+        </div>
+    </div>
+
+    <div id="levels" class="screen hidden">
+        <div class="panel">
+            <h1>SELECT LEVEL</h1>
+
+            <button onclick="startGame(1)">
+                LEVEL 01 - TRAINING CHAMBER
+            </button>
+
+            <button onclick="startGame(2)">
+                LEVEL 02 - GLACIER BRIDGE
+            </button>
+
+            <button class="secondary" onclick="showMenu()">
+                BACK
+            </button>
+        </div>
+    </div>
+
+    <div id="instructions" class="screen hidden">
+        <div class="panel">
+            <h1>HOW TO PLAY</h1>
+            <p>A / D - Control machine speed</p>
+            <p>SPACE - Activate governor</p>
+            <p>Keep RPM below the redline.</p>
+            <p>Protect your energy token from wind.</p>
+            <button onclick="showMenu()">BACK</button>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="hidden">
+
+        <header>
+            <span>G1637: GLACIER TACHOMETER</span>
+            <button onclick="showMenu()">EXIT</button>
+        </header>
+
+        <canvas id="gameCanvas" width="1000" height="600"></canvas>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
