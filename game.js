@@ -346,7 +346,7 @@ window.addEventListener("keydown", (e) => {
     }
 });
 
-CANVAS BUTTON CLICKS
+// CANVAS BUTTON CLICKS
 // ==========================================
 
 canvas.addEventListener("click", (e) => {
