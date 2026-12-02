@@ -127,3 +127,73 @@ canvas {
     height: calc(100vh - 55px);
     background: #102d42;
 }
+
+
+/* Responsive canvas sizing and keyboard accessibility */
+#gameScreen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#gameScreen.hidden {
+    display: none !important;
+}
+
+#gameScreen canvas {
+    width: min(100%, calc((100vh - 55px) * 1.666667));
+    height: auto;
+    max-height: calc(100vh - 55px);
+    aspect-ratio: 5 / 3;
+    object-fit: contain;
+    margin: auto;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .menu-content,
+    .panel {
+        padding: 24px 18px;
+        max-width: calc(100% - 24px);
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    header {
+        height: 55px;
+        padding: 8px 12px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    header button {
+        width: 76px;
+        font-size: 10px;
+    }
+
+    #gameScreen canvas {
+        width: 100%;
+        max-height: calc(100vh - 55px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+
+    button:hover {
+        transform: none;
+    }
+}
