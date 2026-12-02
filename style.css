@@ -197,3 +197,81 @@ button:focus-visible {
         transform: none;
     }
 }
+
+
+/* Keyboard focus: keep interactive controls easy to locate. */
+button:focus-visible {
+    outline: 3px solid #d8f7ff;
+    outline-offset: 4px;
+}
+
+/* Respect users who prefer less interface motion. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Keep the menu and game usable on narrow screens. */
+@media (max-width: 700px) {
+    body {
+        overflow: auto;
+    }
+
+    .screen {
+        min-height: 100vh;
+        height: auto;
+        padding: 24px 12px;
+    }
+
+    .menu-content,
+    .panel {
+        width: 100%;
+        max-width: 520px;
+        padding: 26px 18px;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    button {
+        width: 100%;
+        letter-spacing: 1px;
+    }
+
+    #gameScreen {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    header {
+        min-height: 55px;
+        height: auto;
+        padding: 10px 12px;
+        gap: 10px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    header button {
+        flex: 0 0 82px;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+        max-height: calc(100vh - 55px);
+        object-fit: contain;
+    }
+}
