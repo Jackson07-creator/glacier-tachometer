@@ -323,7 +323,30 @@ document.addEventListener("keyup", (e) => {
 });
 
 // ==========================================
-// CANVAS BUTTON CLICKS
+// // Clear held keys when the browser loses focus to prevent stuck controls.
+function clearHeldKeys() {
+    Object.keys(keys).forEach(key => {
+        keys[key] = false;
+    });
+}
+
+window.addEventListener("blur", clearHeldKeys);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearHeldKeys();
+});
+
+// Prevent arrow-key gameplay input from scrolling the page.
+window.addEventListener("keydown", (e) => {
+    if (
+        !gameScreen.classList.contains("hidden") &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.code)
+    ) {
+        e.preventDefault();
+    }
+});
+
+CANVAS BUTTON CLICKS
 // ==========================================
 
 canvas.addEventListener("click", (e) => {
